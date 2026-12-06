@@ -3,6 +3,7 @@ import { NavLink, Link } from "react-router-dom";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import { useProfile } from "../Store/profile";
 import { useTheme } from "../Store/theme";
+import { useBroadcast } from "./useBroadcast";
 
 export const Navbar = () => {
   const name = useProfile((s) => s.profile.name);
@@ -24,6 +25,24 @@ export const Navbar = () => {
         : "text-slate-500 hover:bg-white hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-700/70 dark:hover:text-white"
     }`;
 
+
+
+
+
+
+
+    //
+  const send = useBroadcast('auth', (msg) => {
+    if (msg === 'LOGOUT') {
+      window.location.href = '/login';
+    }
+  });
+  const handleLogout = () => {  
+    send('LOGOUT');
+    window.location.href = '/login'; 
+  };
+
+    //
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 px-4 py-3 shadow-sm backdrop-blur-xl transition-colors duration-300 dark:border-slate-700/50 dark:bg-[#0f172a]/95 dark:shadow-xl dark:shadow-black/10 sm:px-6 sm:py-4">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3">
@@ -48,26 +67,40 @@ export const Navbar = () => {
               </NavLink>
             </li>
           ))}
+          <li>
+          
+            <button
+              onClick={handleLogout}
+              className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium text-slate-500 transition hover:bg-white hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-700/70 dark:hover:text-white"
+            >
+              ⎋ Logout
+            </button>
+          </li>
+        
         </ul>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+        <div className="flex min-w-0 shrink items-center gap-1 sm:gap-4">
           <button
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="rounded-xl p-2.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="shrink-0 rounded-xl p-2.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
           </button>
 
           <div className="hidden h-8 w-px bg-slate-200 dark:bg-slate-700 sm:block" />
 
-          <Link to="/profile" className="flex items-center gap-3 rounded-xl p-1.5 transition hover:bg-slate-100 dark:hover:bg-slate-800">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 font-bold text-white">
+          <Link to="/profile" className="flex min-w-0 items-center gap-2 rounded-xl p-1.5 transition hover:bg-slate-100 dark:hover:bg-slate-800 sm:gap-3">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-sm font-bold text-white sm:h-9 sm:w-9 sm:text-base">
               {(name || "A").slice(0, 1).toUpperCase()}
             </div>
-            <div className="hidden text-left lg:block">
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">{name || "Admin"}</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">{jobTitle || "Administrator"}</p>
+            <div className="min-w-0 text-left">
+              <p className="max-w-[72px] truncate text-xs font-semibold text-slate-900 dark:text-white min-[400px]:max-w-[110px] sm:max-w-[160px] sm:text-sm lg:max-w-none">
+                {name || "Admin"}
+              </p>
+              <p className="max-w-[72px] truncate text-[10px] text-slate-500 dark:text-slate-400 min-[400px]:max-w-[110px] sm:max-w-[160px] sm:text-xs lg:max-w-none">
+                {jobTitle || "Administrator"}
+              </p>
             </div>
           </Link>
 
@@ -75,7 +108,7 @@ export const Navbar = () => {
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="rounded-xl p-2.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white md:hidden"
+            className="shrink-0 rounded-xl p-2.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white md:hidden"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -97,6 +130,17 @@ export const Navbar = () => {
               </NavLink>
             </li>
           ))}
+          <li>
+            <button
+              onClick={() => {
+                handleLogout();
+                setOpen(false);
+              }}
+              className="flex w-full items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium text-slate-500 transition hover:bg-white hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-700/70 dark:hover:text-white"
+            >
+              ⎋ Logout
+            </button>
+          </li>
         </ul>
       )}
     </header>

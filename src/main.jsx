@@ -8,6 +8,7 @@ import { MainLayout } from "./Layouts/MainLayout";
 import { Projects } from "./Pages/Projects";
 import { Profile } from "./Pages/Profile";
 import { Dashboard } from "./Pages/Dashboard";
+import { Login } from "./Pages/Login";
 
 const router = createBrowserRouter([
   {
@@ -25,6 +26,10 @@ const router = createBrowserRouter([
       {
         path: "/profile",
         element: <Profile />,
+      },
+      {
+        path: "/login",
+        element: <Login />,
       },
     ],
   },
